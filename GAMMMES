@@ -1,0 +1,175 @@
+/sports-games-site
+│── index.html        (Home)
+│── games.html        (All Games)
+│── football.html     (Football Bros game)
+│── basketball.html   (Basketball game)
+│── style.css
+│── main.js
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ultimate Sports Games</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Ultimate Sports Games</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="games.html">Games</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Play Unblocked Sports Games</h2>
+  <p>Football • Basketball • Multiplayer • School Safe</p>
+  <a class="btn" href="games.html">Play Now</a>
+</section>
+
+<footer>© 2026 Ultimate Sports Games</footer>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Games</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Games</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="games.html">Games</a>
+  </nav>
+</header>
+
+<div class="grid">
+  <a class="card" href="football.html">🏈 Football Bros</a>
+  <a class="card" href="basketball.html">🏀 Basketball Shot</a>
+</div>
+
+<footer>More games coming soon…</footer>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Football Bros</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🏈 Football Bros</h1>
+  <nav>
+    <a href="games.html">← Back to Games</a>
+  </nav>
+</header>
+
+<canvas id="game" width="800" height="400"></canvas>
+
+<script src="main.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Basketball</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🏀 Basketball Shot</h1>
+  <nav>
+    <a href="games.html">← Back to Games</a>
+  </nav>
+</header>
+
+<canvas id="game" width="600" height="400"></canvas>
+
+<script>
+const c = document.getElementById("game");
+const ctx = c.getContext("2d");
+let y = 300;
+
+document.onclick = () => y -= 50;
+
+setInterval(() => {
+  ctx.clearRect(0,0,600,400);
+  ctx.fillStyle = "orange";
+  ctx.fillRect(0,0,600,400);
+
+  ctx.fillStyle = "black";
+  ctx.fillRect(290,y,20,20);
+  ctx.strokeRect(260,50,80,10);
+
+  y += 4;
+  if (y > 300) y = 300;
+},30);
+</script>
+
+</body>
+</html>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: white;
+  text-align: center;
+}
+
+header {
+  background: #ff3c3c;
+  padding: 15px;
+}
+
+nav a {
+  color: white;
+  margin: 0 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.hero {
+  padding: 80px 20px;
+}
+
+.btn {
+  background: #ff3c3c;
+  padding: 15px 30px;
+  color: white;
+  text-decoration: none;
+  border-radius: 10px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 20px;
+  padding: 30px;
+}
+
+.card {
+  background: #222;
+  padding: 40px;
+  border-radius: 15px;
+  font-size: 20px;
+  text-decoration: none;
+  color: white;
+}
+
+.card:hover {
+  background: #ff3c3c;
+}
+
+canvas {
+  display: block;
+  margin: 20px auto;
+  border: 4px solid white;
+}
