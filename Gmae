@@ -1,0 +1,7 @@
+/sports-games-site
+│── index.html        (Home)
+│── games.html        (All Games)
+│── football.html     (Football Bros game)
+│── basketball.html   (Basketball game)
+│── style.css
+│── main.js
